@@ -97,7 +97,7 @@ async function send(){if(sel<0||busy)return;busy=true;const q=cur(),ok=sel===q.a
  if(dead){SND.fall();await wait(700);sheet(`<h2>勾玉碎光了</h2><p class="t">先別急，把答錯的題目看懂，就能復活再戰。</p><button class="go" data-a="review">回顧錯題</button>`)}
  else if(again){$('panel').innerHTML=body(q,{reveal:1,pick:sel,fold:1})+why(q)+`<div class="dock"><button class="go" data-a="next">看懂了，等一下再考一次</button></div>`}
  else sheet(`<h2>答錯了</h2><p class="t">${S.down?'這題先記下，結算後再訂正。':`妖怪反擊，碎了 ${hurt} 枚勾玉。這題先記下，之後一起看解析。`}</p><button class="go" data-a="next">${S.queue.length?'下一題':'繼續'}</button>`);busy=false}
-function spells(){const c=(k,x)=>{const s=SP[k],off=s&&S.mp<s.c;return`<button class="sp" style="--c:${C[k]}" data-s="${k}" ${off?'disabled':''} aria-label="${k}，${x}"><b>${k}</b><span>${x}</span></button>`};
+function spells(){const c=(k,x)=>{const s=SP[k],off=s&&S.mp<s.c;return`<button class="sp" style="--c:${C[k]}" data-s="${k}" ${off?'disabled':''} aria-label="${k}，${x.replace('<br>','，')}"><b>${k}</b><span>${x}</span></button>`};
  sheet(`<h2>答對了，選一張咒符</h2><p class="t">妖怪現在屬<b>${S.el}</b>。金剋木，木剋土，土剋水，水剋火，火剋金。${S.buff?'蓄力中，這一擊 2.5 倍！':''}</p><div class="cards">${[...'金木水火土'].map(k=>c(k,'免靈力')).join('')}</div><div class="cards s">${Object.keys(SP).map(k=>c(k,`${SP[k].c} 靈力<br>${SP[k].t}`)).join('')}</div>`)}
 async function cast(k){if(busy)return;busy=true;const s=SP[k],t=tier();let x,note='';
  if(s){S.mp-=s.c;x=s.x;if(k==='癒'&&S.round===1)S.hp=Math.min(t.hp,S.hp+1);if(k==='暗')S.curse=1}
