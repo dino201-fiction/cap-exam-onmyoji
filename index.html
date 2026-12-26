@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>會考陰陽寮</title>
+<meta name="description" content="國中教育會考社會科練習遊戲：用 111 到 115 年歷屆試題收服四隻妖怪，附每題解析與訂正，免登入。">
+<meta property="og:type" content="website"><meta property="og:title" content="會考陰陽寮">
+<meta property="og:description" content="答對會考題就能畫符打妖怪。社會科 111 到 115 年歷屆試題，附解析與訂正。">
+<meta property="og:url" content="https://dino201-fiction.github.io/cap-exam-onmyoji/"><meta property="og:image" content="https://dino201-fiction.github.io/cap-exam-onmyoji/og.jpg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+</head>
+<body>
+<main id="home">
+  <div class="hero"><h1><img src="art/title.webp" alt="會考陰陽寮" width="321" height="1100"></h1><img class="mg" src="art/mage.webp" alt=""></div>
+  <p class="sub">國中教育會考社會科，111 到 115 年歷屆試題。<br>答對就能畫符，把妖怪收了。</p>
+  <div class="resume" id="resume" hidden></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="foot" id="foot">試題、答案和全國通過率取自國中教育會考官方公開資料。解析由 AI 撰寫，可能有錯，有疑問請問老師。作答紀錄只存在這台裝置。</p>
+</main>
+
+<main id="battle" hidden>
+  <section id="stage" aria-label="戰鬥畫面">
+    <div class="hud"><div><b id="mname"></b><small id="mhp"></small></div><div class="ico"><button id="snd" aria-label="音效開關"></button><button id="quit">離開</button></div><div class="bar"><i id="hp"></i><u id="tick"></u></div></div>
+    <div id="mon"><img id="monimg" alt=""></div><div id="mage"><img src="art/mage.webp" alt=""></div>
+    <canvas id="fx"></canvas><div id="kan" aria-hidden="true"></div><div id="dmg" aria-hidden="true"></div>
+    <div class="me"><div id="hearts"></div><div id="mp"></div></div><div class="elm" id="elm"></div>
+  </section>
+  <section id="panel" aria-live="polite"></section>
+  <div id="sheet" hidden></div>
+</main>
+
+<main id="page" hidden></main>
+<dialog id="dlg"></dialog>
+<div id="zoom" hidden><div><button id="zo">縮小</button><button id="zi">放大</button><button id="zx">關閉</button></div><img id="zimg" alt=""></div>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
